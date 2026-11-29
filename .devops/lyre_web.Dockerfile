@@ -45,7 +45,7 @@ RUN \
   --mount=type=cache,target=/usr/local/cargo/git/db \
   --mount=type=cache,target=/usr/local/cargo/registry/ \
   --mount=type=cache,target=/root/.bun/install/cache \
-  cargo make local-database \
+  cargo make --profile release-ci local-database \
   && cargo make --profile release-ci build \
   && mkdir dist/ \
   && mv target/release/lyre_web dist/ \
