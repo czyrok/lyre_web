@@ -20,6 +20,7 @@ use crate::{
 pub fn ImplementationYearSelector(
     set_selected_implementation_years: WriteSignal<Vec<ImplementationYear>>,
     scroll_trigger: RwSignal<()>,
+    initial_implementation_years: Vec<ImplementationYear>,
 ) -> impl IntoView {
     let implementation_years = RwSignal::new(vec![]);
 
@@ -49,6 +50,17 @@ pub fn ImplementationYearSelector(
         .into(),
         implementation_years,
     );
+
+    let seeded_select_choices = select_choices.clone();
+    Effect::new(move |_| {
+        let initial_implementation_years = initial_implementation_years.clone();
+        seeded_select_choices.change_all_status(
+            true,
+            Some(Box::new(move |choice| {
+                initial_implementation_years.contains(&choice.key)
+            })),
+        );
+    });
 
     Effect::new(move |previous_value: Option<Vec<ImplementationYear>>| {
         let implementation_years = implementation_years.get();
