@@ -21,18 +21,18 @@ use crate::{
 #[component]
 pub fn LandingPage() -> impl IntoView {
     view! {
-        <Title text="Dylan Valentin | Développeur Fullstack" />
+        <Title text="Dylan Valentin | Lead Dev & Admin Infra freelance" />
 
         <Meta name="author" content="Dylan Valentin" />
-        <Meta name="description" content="Développeur Fullstack en freelance, je transforme les idées en solutions techniques. Mon parcours, de Kepler à Ubikap, allie passion pour la tech et flexibilité du freelance. Découvrez mes projets !" />
+        <Meta name="description" content="Lead Dev et admin infra freelance chez Ubikap, je conçois, développe et déploie de bout en bout. De Kepler à mon homelab Kubernetes, découvrez mes projets !" />
         <Meta name="keywords" content="programmation, développement web, développement logiciel, application PC, navigateur web,
         informatique, BUT Informatique, IUT Lyon 1, études informatiques,
         compétences techniques, freelance, développeur freelance,
         flexibilité, gestion de projets, clients, entrepreneuriat, entreprise, Ubikap, alternance,
         développement full-stack, design web, innovation, projets digitaux, auto-entrepreneur" />
 
-        <Meta property="og:title" content="Dylan Valentin | Développeur Fullstack" />
-        <Meta property="og:description" content="Développeur Fullstack en freelance, je transforme les idées en solutions techniques. Mon parcours, de Kepler à Ubikap, allie passion pour la tech et flexibilité du freelance. Découvrez mes projets !" />
+        <Meta property="og:title" content="Dylan Valentin | Lead Dev & Admin Infra freelance" />
+        <Meta property="og:description" content="Lead Dev et admin infra freelance chez Ubikap, je conçois, développe et déploie de bout en bout. De Kepler à mon homelab Kubernetes, découvrez mes projets !" />
 
         <div class="landing-page">
             <div id="top" class="anchor"></div>
@@ -49,7 +49,7 @@ pub fn LandingPage() -> impl IntoView {
                         <Brand size=ComponentSize::XL />
 
                         <div class="brand-wrapper-catchphrase">
-                            <span>"Un simple développeur"</span>
+                            <span>"Pas qu'un simple développeur,"</span>
                             <br/><span>"indépendant en informatique."</span>
                         </div>
                     </div>
