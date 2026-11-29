@@ -10,26 +10,26 @@ use crate::{
 
 #[component]
 pub fn ProjectDetailsFooter(
-    next_project: Option<NextProject>,
+    #[prop(into)] next_project: Signal<Option<NextProject>>,
 ) -> impl IntoView {
-    let footer_action_renderer: Box<dyn Fn() -> AnyView> = next_project.map_or(
-        Box::new(move || {
-            view! {
-                <SecondaryButtonAsLink size=ComponentSize::MD text="Accueil" href="/" />
-            }
-            .into_any()
-        }),
-        |next| {
-        Box::new(move || {
-            view! {
-                <SecondaryButtonAsLink
-                    size=ComponentSize::MD
-                    text="Project Suivant"
-                    href=format!("/projects/{}/", next.clone().slug)
-                />
-            }
-            .into_any()
-        })
+    let footer_action_renderer: Box<dyn Fn() -> AnyView> = Box::new(move || {
+        view! {
+            {move || match next_project.get() {
+                Some(next) => view! {
+                    <SecondaryButtonAsLink
+                        size=ComponentSize::MD
+                        text="Project Suivant"
+                        href=format!("/projects/{}/", next.slug)
+                    />
+                }
+                .into_any(),
+                None => view! {
+                    <SecondaryButtonAsLink size=ComponentSize::MD text="Accueil" href="/" />
+                }
+                .into_any(),
+            }}
+        }
+        .into_any()
     });
 
     view! {

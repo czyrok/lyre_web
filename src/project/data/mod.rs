@@ -6,3 +6,4 @@ pub mod project_link;
 pub mod project_links;
 pub mod project_tag;
 pub mod project_tags;
+pub mod project_view_loop;
