@@ -7,18 +7,18 @@ use crate::{
 
 #[component]
 pub fn ProjectDetailsPaginator(
-    next_project: Option<NextProject>,
+    #[prop(into)] next_project: Signal<Option<NextProject>>,
 ) -> impl IntoView {
-    let view: AnyView = next_project.map_or(
-        view! { "" }.into_any(),
-        |next| {
-            view! {
-                <div class="project-details-page-bottom-part">
-                    <NextPagination click_text=next.title.clone().expect("`title` should exist") href=format!("/projects/{}/", next.slug) />
-                </div>
-            }.into_any()
-        }
-    );
-
-    view
+    move || {
+        next_project.get().map_or(
+            view! { "" }.into_any(),
+            |next| {
+                view! {
+                    <div class="project-details-page-bottom-part">
+                        <NextPagination click_text=next.title.clone().expect("`title` should exist") href=format!("/projects/{}/", next.slug) />
+                    </div>
+                }.into_any()
+            }
+        )
+    }
 }

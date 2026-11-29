@@ -13,6 +13,7 @@ use crate::{
             project_tag_items::ProjectTagItems,
             project_thumbnail::ProjectThumbnail,
         },
+        data::project_view_loop::ProjectViewLoop,
         resources::project_details_resource::ProjectDetailsResource,
     },
     shared::{
@@ -37,6 +38,12 @@ pub fn ProjectDetails() -> impl IntoView {
             .unwrap_or_default()
     });
 
+    let project_view_loop = expect_context::<ProjectViewLoop>();
+
+    Effect::new(move || {
+        project_view_loop.remember_entry(project_slug.get());
+    });
+
     let resource = ProjectDetailsResource::new(project_slug.into());
 
     view! {
@@ -51,7 +58,8 @@ pub fn ProjectDetails() -> impl IntoView {
                 {move || Suspend::new(async move {
                     resource.get_project().await.map(|project| {
                         let project_context = project.context.clone();
-                        let next_project = project.context.next.clone();
+                        let next = project.context.next.clone();
+                        let next_project = Signal::derive(move || project_view_loop.next_in_loop(next.clone()));
 
                         view! {
                             <Title text=format!("Projet {} | Dylan Valentin", project.context.title.clone()) />
@@ -93,12 +101,12 @@ pub fn ProjectDetails() -> impl IntoView {
                                         </div>
                                     </div>
 
-                                    <ProjectDetailsPaginator next_project=project.context.next.clone() />
+                                    <ProjectDetailsPaginator next_project />
                                 }.into_any()
 
                                 footer_renderer=Box::new(move || {
                                     view! {
-                                        <ProjectDetailsFooter next_project=next_project.clone() />
+                                        <ProjectDetailsFooter next_project />
                                     }.into_any()
                                 })
                             />

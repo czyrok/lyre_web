@@ -185,11 +185,17 @@ impl ProjectRepository {
         let project = sqlx::query_as::<_, Project>(
             "
             SELECT    `projects`.`slug`,
+                    COALESCE(
                     `projects`.`next_slug`,
+                    (SELECT `projects_for_first`.`slug` FROM `projects` AS `projects_for_first` WHERE `projects_for_first`.`position` = 1)
+                    ) AS `next_slug`,
                     (
                     SELECT    `projects_for_next`.`title`
                     FROM      `projects` AS `projects_for_next`
-                    WHERE     `projects_for_next`.`slug` = `projects`.`next_slug`
+                    WHERE     `projects_for_next`.`slug` = COALESCE(
+                                `projects`.`next_slug`,
+                                (SELECT `projects_for_first`.`slug` FROM `projects` AS `projects_for_first` WHERE `projects_for_first`.`position` = 1)
+                              )
                     ) AS `next_title`,
                     `projects`.`title`,
                     `projects`.`image_url`,
