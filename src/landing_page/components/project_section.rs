@@ -27,7 +27,7 @@ pub fn ProjectSection() -> impl IntoView {
             <div class="section-text">
                 <h1 class="title-size-xl">"Mes projets"</h1>
 
-                <p>"Depuis mon début dans la programmation, j'ai réalisé plusieurs projets que ce soit dans le cadre de mes études ou personnel. Ces années de pratique tournent autour de plusieurs périodes de ma vie : le lycée, l'IUT et aujourd'hui le freelance. Cette sélection retrace ces différentes périodes de ma jeune carrière."</p>
+                <p>"Depuis mes débuts dans la programmation, j'ai réalisé de nombreux projets, que ce soit dans le cadre de mes études, de mon travail ou à titre personnel. Cette sélection reflète ce qui m'anime aujourd'hui : la conception d'architecture chez Ubikap, l'infrastructure avec mon homelab et l'open source. Le reste de mon parcours, du lycée à l'IUT, t'attend dans l'explorateur."</p>
             </div>
 
             <div class="section-projects">
