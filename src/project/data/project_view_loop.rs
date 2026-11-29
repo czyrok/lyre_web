@@ -29,7 +29,7 @@ impl ProjectViewLoop {
         next: Option<NextProject>,
     ) -> Option<NextProject> {
         next.filter(|next| {
-            self.entry_slug.with(|entry_slug| {
+            self.entry_slug.with_untracked(|entry_slug| {
                 entry_slug.as_deref() != Some(next.slug.as_str())
             })
         })
