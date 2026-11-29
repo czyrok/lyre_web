@@ -1,6 +1,6 @@
 ---
 next:
-  slug: kepler
+  slug: attendance_in_live
 title: Wolfgang
 image_url: wolfgang.webp
 start_date: 2022-11-06

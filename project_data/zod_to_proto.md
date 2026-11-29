@@ -22,7 +22,7 @@ links:
     icon: NPM
 ---
 
-Parmi mes hobbies, il n'y a pas seulement mon homelab, mais aussi le développement de libs **open source**. Mon but est d'adresser certains besoins dans de noubelles technos.
+Comme [front-ready](/projects/front_ready/), cette lib fait partie de mes projets **open source**. Mon but est d'adresser certains besoins dans de nouvelles technos.
 
 L'un des principaux murs auquel on se confronte lorsqu'on commence à utiliser **gRPC**, c'est la rédaction des fichiers **`.proto`**. Ces fichiers reposent sur une **syntaxe** assez différente de ce qu'on trouve en TypeScript. De plus, cette syntaxe est bien plus **stricte** que celle de TS en matière de typage.
 

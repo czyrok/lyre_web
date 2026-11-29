@@ -1,6 +1,6 @@
 ---
 next:
-  slug: synchro_system
+  slug: plantrakt
 title: Login Multi-SSO
 image_url: unified_sso_login.webp
 start_date: 2025-07-03
@@ -23,7 +23,9 @@ links:
     icon: EXTERNAL
 ---
 
-La gestion des identifiants et mots de passe peut rapidement devenir un casse-tête pour les utilisateurs, surtout dans un contexte professionnel où les outils se multiplient. Chez [Ubikap](https://ubikap.com), il existe donc un enjeu majeur : **simplifier** cette expérience en permettant à chaque client d'utiliser son propre **SSO** (Single Sign-On).
+Je travaille depuis plusieurs années pour une LegalTech, [Ubikap](https://ubikap.com). Si tu n'es pas familier avec ce logiciel **SaaS**, il permet de gérer des Assemblées Générales (AG) en ligne et de dématérialiser les registres de mouvements de titres.
+
+La gestion des identifiants et mots de passe peut rapidement devenir un casse-tête pour les utilisateurs, surtout dans un contexte professionnel où les outils se multiplient. Chez Ubikap, il existe donc un enjeu majeur : **simplifier** cette expérience en permettant à chaque client d'utiliser son propre **SSO** (Single Sign-On).
 
 Pour répondre à cette problématique, la mise en place d'un système multi-SSO compatible avec **OpenID Connect** s'est imposée comme la solution la plus adaptée. Grâce à cette approche, les utilisateurs peuvent se connecter de manière **transparente**, sans avoir à mémoriser de nouveaux identifiants, tout en bénéficiant d'une **intégration** fluide avec leurs infrastructures existantes.
 
