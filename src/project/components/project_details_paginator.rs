@@ -1,16 +1,20 @@
 use leptos::prelude::*;
 
 use crate::{
-    project::data::next_project::NextProject,
+    project::data::{
+        next_project::NextProject, project_view_loop::ProjectViewLoop,
+    },
     shared::components::pagination::next_pagination::NextPagination,
 };
 
 #[component]
 pub fn ProjectDetailsPaginator(
-    #[prop(into)] next_project: Signal<Option<NextProject>>,
+    next_project: Option<NextProject>,
 ) -> impl IntoView {
+    let project_view_loop = expect_context::<ProjectViewLoop>();
+
     move || {
-        next_project.get().map_or(
+        project_view_loop.next_in_loop(next_project.clone()).map_or(
             view! { "" }.into_any(),
             |next| {
                 view! {

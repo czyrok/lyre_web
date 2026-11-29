@@ -58,8 +58,8 @@ pub fn ProjectDetails() -> impl IntoView {
                 {move || Suspend::new(async move {
                     resource.get_project().await.map(|project| {
                         let project_context = project.context.clone();
-                        let next = project.context.next.clone();
-                        let next_project = Signal::derive(move || project_view_loop.next_in_loop(next.clone()));
+                        let next_project = project.context.next.clone();
+                        let footer_next_project = next_project.clone();
 
                         view! {
                             <Title text=format!("Projet {} | Dylan Valentin", project.context.title.clone()) />
@@ -101,12 +101,12 @@ pub fn ProjectDetails() -> impl IntoView {
                                         </div>
                                     </div>
 
-                                    <ProjectDetailsPaginator next_project />
+                                    <ProjectDetailsPaginator next_project=next_project.clone() />
                                 }.into_any()
 
                                 footer_renderer=Box::new(move || {
                                     view! {
-                                        <ProjectDetailsFooter next_project />
+                                        <ProjectDetailsFooter next_project=footer_next_project.clone() />
                                     }.into_any()
                                 })
                             />
