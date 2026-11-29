@@ -9,16 +9,17 @@ use crate::{
         },
     },
     project::{
-        dto::relevant_project_contexts_dto::RelevantProjectContextsDto,
+        data::project::Project,
+        dto::pinned_project_contexts_dto::PinnedProjectContextsDto,
         services::project_context_service::ProjectContextService,
     },
 };
 
-pub struct GetRelevantProjectContextsUseCase {
+pub struct GetPinnedProjectContextsUseCase {
     project_context_service: ProjectContextService,
 }
 
-impl GetRelevantProjectContextsUseCase {
+impl GetPinnedProjectContextsUseCase {
     pub fn new(project_context_service: ProjectContextService) -> Self {
         Self {
             project_context_service,
@@ -37,21 +38,19 @@ impl GetRelevantProjectContextsUseCase {
     }
 }
 
-impl UseCase<(), RelevantProjectContextsDto>
-    for GetRelevantProjectContextsUseCase
-{
+impl UseCase<(), PinnedProjectContextsDto> for GetPinnedProjectContextsUseCase {
     async fn run(
         &mut self,
         _: (),
-    ) -> Result<RelevantProjectContextsDto, ServerFunctionError> {
+    ) -> Result<PinnedProjectContextsDto, ServerFunctionError> {
         let project_contexts = self
             .project_context_service
-            .get_relevant_project_contexts(3)
+            .get_pinned_project_contexts(Project::PINNED_PROJECT_COUNT as u32)
             .await
             .map_err(
-                GetRelevantProjectContextsUseCase::to_server_function_error,
+                GetPinnedProjectContextsUseCase::to_server_function_error,
             )?;
 
-        Ok(RelevantProjectContextsDto::new(project_contexts))
+        Ok(PinnedProjectContextsDto::new(project_contexts))
     }
 }

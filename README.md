@@ -10,5 +10,10 @@ This project consists of a website that serves as my professional portfolio, and
 ## Develop
 
 `nix develop` provides nightly Rust with `wasm32-unknown-unknown`,
-`cargo-leptos`, `cargo-make` and `bun`. Coder agent workspaces load the same
-shell, as `.#agent`, on start.
+`cargo-leptos`, `cargo-make`, `bun` and `sqlite`. Coder agent workspaces load
+the same shell, as `.#agent`, on start.
+
+`local.db` is not versioned. Create it with `cargo make local-database`
+(alias `db`) before the first build and after any change under
+`schema/`: the SQLx macros compile against it. The task recreates it
+empty from `schema/*.sql`.

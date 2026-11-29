@@ -15,8 +15,14 @@ pub fn OrderedProjectContextFilter(
     default_filter: ProjectContextFilterDto,
     on_update: impl Fn(ProjectContextFilterDto) + 'static,
 ) -> impl IntoView {
+    let initial_searched_project_title =
+        default_filter.searched_project_title.clone();
+    let initial_tags = default_filter.tags.clone();
+    let initial_implementation_years =
+        default_filter.implementation_years.clone();
+
     let (searched_project_title, set_searched_project_title) =
-        signal("".into());
+        signal(default_filter.searched_project_title.unwrap_or_default());
 
     let searched_project_title: Signal<String> =
         signal_debounced(searched_project_title, 1000.0);
@@ -73,12 +79,12 @@ pub fn OrderedProjectContextFilter(
 
     view! {
         <div class="flex flex-col items-center gap-level2">
-            <SearchedProjectTitleInput set_searched_project_title scroll_trigger />
+            <SearchedProjectTitleInput set_searched_project_title scroll_trigger initial_searched_project_title />
 
             <div class="flex flex-wrap flex-row gap-y-level1 gap-x-fixed-level1">
-                <TagSelector set_selected_project_tags scroll_trigger />
+                <TagSelector set_selected_project_tags scroll_trigger initial_tags />
 
-                <ImplementationYearSelector set_selected_implementation_years scroll_trigger />
+                <ImplementationYearSelector set_selected_implementation_years scroll_trigger initial_implementation_years />
              </div>
         </div>
     }

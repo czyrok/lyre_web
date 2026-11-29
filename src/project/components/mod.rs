@@ -13,6 +13,7 @@ pub mod project_tag_item;
 pub mod project_tag_items;
 pub mod project_thumbnail;
 pub mod project_thumbnail_skeleton;
+pub mod project_view_loop_reset;
 pub mod search_result_info;
 pub mod searched_project_title_input;
 pub mod static_project_thumbnail;

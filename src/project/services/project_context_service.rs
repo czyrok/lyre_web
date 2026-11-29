@@ -39,21 +39,14 @@ impl ProjectContextService {
     }
 
     /**
-     * It returns the relevant projects' contexts
-     * We consider the firsts as the relevant projects
+     * It returns the pinned projects' contexts, ordered by pinned_position
      */
-    pub async fn get_relevant_project_contexts(
+    pub async fn get_pinned_project_contexts(
         &self,
         limit: u32,
     ) -> Result<Vec<ProjectContext>, sqlx::Error> {
-        let pagination = CursorPaginationDto::new_from_limit(limit);
-        let filter = ProjectContextFilterDto::default();
-
-        let ordered_projects = self
-            .project_context_repository
-            .get_project_contexts(&pagination, &filter)
-            .await?;
-
-        Ok(ordered_projects)
+        self.project_context_repository
+            .get_pinned_project_contexts(limit)
+            .await
     }
 }

@@ -1,0 +1,6 @@
+[tasks.create-local-database]
+private = true
+script = '''
+rm -f local.db local.db-shm local.db-wal
+cat schema/projects.sql schema/project_tags.sql schema/project_links.sql | sqlite3 local.db
+'''

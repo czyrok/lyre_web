@@ -2,7 +2,7 @@ use leptos::prelude::*;
 
 use crate::{
     core::data::icon_set::IconSet,
-    landing_page::resources::relevant_project_contexts_resource::RelevantProjectContextsResource,
+    landing_page::resources::pinned_project_contexts_resource::PinnedProjectContextsResource,
     project::components::{
         project_card::ProjectCard, project_card_skeleton::ProjectCardSkeleton,
     },
@@ -18,7 +18,7 @@ use crate::{
 
 #[component]
 pub fn ProjectSection() -> impl IntoView {
-    let resource = RelevantProjectContextsResource::default();
+    let resource = PinnedProjectContextsResource::default();
 
     view! {
         <div class="landing-page-section-container landing-page-project-section">
@@ -27,7 +27,7 @@ pub fn ProjectSection() -> impl IntoView {
             <div class="section-text">
                 <h1 class="title-size-xl">"Mes projets"</h1>
 
-                <p>"Depuis mon début dans la programmation, j'ai réalisé plusieurs projets que ce soit dans le cadre de mes études ou personnel. Ces années de pratique tournent autour de plusieurs périodes de ma vie : le lycée, l'IUT et aujourd'hui le freelance. Cette sélection retrace ces différentes périodes de ma jeune carrière."</p>
+                <p>"Depuis mes débuts dans la programmation, j'ai réalisé de nombreux projets, que ce soit dans le cadre de mes études, de mon travail ou à titre personnel. Cette sélection reflète ce qui m'anime aujourd'hui : la conception d'architecture chez Ubikap, l'infrastructure avec mon homelab et l'open source. Le reste de mon parcours, du lycée à l'IUT, t'attend dans l'explorateur."</p>
             </div>
 
             <div class="section-projects">

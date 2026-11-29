@@ -1,6 +1,6 @@
 ---
 next:
-  slug: zod_to_proto
+  slug: front_ready
 title: LRT Manager
 image_url: lrt_manager.webp
 start_date: 2023-05-10

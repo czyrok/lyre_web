@@ -18,7 +18,10 @@ use crate::{
 
 #[derive(Clone, Copy)]
 pub struct OrderedProjectContextsResource(
-    Resource<Result<ProjectContextsDto, ServerFunctionError>>,
+    Resource<(
+        ProjectContextFilterDto,
+        Result<ProjectContextsDto, ServerFunctionError>,
+    )>,
 );
 
 impl OrderedProjectContextsResource {
@@ -29,10 +32,18 @@ impl OrderedProjectContextsResource {
     ) -> Self {
         let resource = Resource::new(
             move || (pagination.get(), filter.get()),
-            move |input| {
+            move |(pagination, filter)| {
                 set_is_loading.set(true);
 
-                get_ordered_project_contexts(input.0.into(), input.1.into())
+                async move {
+                    let result = get_ordered_project_contexts(
+                        pagination.into(),
+                        filter.clone().into(),
+                    )
+                    .await;
+
+                    (filter, result)
+                }
             },
         );
 
@@ -42,7 +53,7 @@ impl OrderedProjectContextsResource {
     pub fn get_current_next_slug(&self) -> Option<String> {
         self.0
             .get()
-            .map(|n| n.unwrap_or_default())
+            .map(|(_, n)| n.unwrap_or_default())
             .map(|project_contexts_dto| project_contexts_dto.project_contexts)
             .unwrap_or_default()
             .last()
@@ -55,7 +66,7 @@ impl OrderedProjectContextsResource {
     pub fn get_count_left(&self, current_project_count: usize) -> usize {
         self.0
             .get()
-            .map(|n| n.unwrap_or_default())
+            .map(|(_, n)| n.unwrap_or_default())
             .map(|project_contexts_dto| {
                 let total_count =
                     usize::try_from(project_contexts_dto.total_count)
@@ -79,7 +90,7 @@ impl OrderedProjectContextsResource {
         let project_contexts = self
             .0
             .get()
-            .map(|n| n.unwrap_or_default())
+            .map(|(_, n)| n.unwrap_or_default())
             .map(|project_contexts_dto| project_contexts_dto.project_contexts)
             .unwrap_or_default();
 
@@ -93,9 +104,17 @@ impl OrderedProjectContextsResource {
         aggregate_project_contexts
     }
 
+    pub fn is_fetched_for(&self, filter: &ProjectContextFilterDto) -> bool {
+        self.0.with(|value| {
+            value
+                .as_ref()
+                .is_some_and(|(fetched_filter, _)| fetched_filter == filter)
+        })
+    }
+
     pub fn is_ready_untracked(&self) -> bool {
         let project_contexts =
-            self.0.get_untracked().map(|n| n.unwrap_or_default());
+            self.0.get_untracked().map(|(_, n)| n.unwrap_or_default());
 
         project_contexts.is_some()
     }
@@ -104,7 +123,7 @@ impl OrderedProjectContextsResource {
         let resource_result = self.0.get();
 
         if let Some(resource_result) = resource_result {
-            let resource_result = resource_result.map(|_| ());
+            let resource_result = resource_result.1.map(|_| ());
 
             if let Err(error) = resource_result {
                 return FetchState::Errored(error);

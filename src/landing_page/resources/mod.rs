@@ -1,1 +1,1 @@
-pub mod relevant_project_contexts_resource;
+pub mod pinned_project_contexts_resource;

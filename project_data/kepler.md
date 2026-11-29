@@ -1,6 +1,6 @@
 ---
 next:
-  slug: attendance_in_live
+  slug: gasc
 title: Kepler
 image_url: kepler.webp
 start_date: 2020-04-01

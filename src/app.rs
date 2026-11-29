@@ -15,6 +15,8 @@ use crate::{
     legal_notice::view::LegalNotice,
     project::{
         api::project_slug_api::get_project_slugs,
+        components::project_view_loop_reset::ProjectViewLoopReset,
+        data::project_view_loop::ProjectViewLoop,
         views::{
             project_details::ProjectDetails,
             project_search_page::ProjectSearchPage,
@@ -33,6 +35,7 @@ use crate::{
 pub fn App() -> impl IntoView {
     // Provides context that manages stylesheets, titles, meta tags, etc.
     provide_meta_context();
+    provide_context(ProjectViewLoop::new());
 
     let (app_settings, _) = use_app_settings();
 
@@ -78,6 +81,7 @@ pub fn App() -> impl IntoView {
         >
             <Router>
                 <NavBarContainer />
+                <ProjectViewLoopReset />
 
                 <FlatRoutes fallback=|| {
                     view! {
