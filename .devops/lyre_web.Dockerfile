@@ -4,7 +4,7 @@ FROM rustlang/rust:nightly-alpine as installer
 
 RUN \
   apk update \
-  && apk add --no-cache curl bash libc-dev binaryen \
+  && apk add --no-cache curl bash libc-dev binaryen sqlite \
   && curl --proto '=https' --tlsv1.2 -LsSf https://github.com/leptos-rs/cargo-leptos/releases/download/v0.3.0/cargo-leptos-installer.sh | sh \
   && curl --proto '=https' --tlsv1.3 -LsSf https://bun.com/install | bash -s "bun-v1.2.18" \
   && cargo install --no-default-features --debug cargo-make
@@ -39,17 +39,19 @@ RUN \
   --mount=type=bind,readonly,source=./assets,target=/project/assets \
   --mount=type=bind,readonly,source=./project_data,target=/project/project_data \
   --mount=type=bind,readonly,source=./tailwind,target=/project/tailwind \
-  --mount=type=bind,readonly,source=./local.db,target=/project/local.db \
+  --mount=type=bind,readonly,source=./schema,target=/project/schema \
   --mount=type=bind,readonly,source=./src,target=/project/src \
   --mount=type=cache,target=/project/target/ \
   --mount=type=cache,target=/usr/local/cargo/git/db \
   --mount=type=cache,target=/usr/local/cargo/registry/ \
   --mount=type=cache,target=/root/.bun/install/cache \
-  cargo make --profile release-ci build \
+  cargo make local-database \
+  && cargo make --profile release-ci build \
   && mkdir dist/ \
   && mv target/release/lyre_web dist/ \
   && mv target/release/hash.txt dist/ \
-  && mv target/site dist/
+  && mv target/site dist/ \
+  && mv local.db dist/
 
 FROM scratch as runner
 
@@ -60,7 +62,7 @@ COPY --chown=65532:65532 Cargo.toml /app/
 WORKDIR /app
 
 COPY --chown=65532:65532 --parents project_data/**/*.md .
-COPY --chown=65532:65532 local.db .
+COPY --chown=65532:65532 --from=builder /project/dist/local.db .
 
 COPY --chown=65532:65532 --from=builder /project/dist/lyre_web /app/
 COPY --chown=65532:65532 --from=builder /project/dist/hash.txt /app/

@@ -7,6 +7,9 @@ node_modules/
 # Environment variables file
 .env*.local
 
+# Local database, created by `cargo make local-database`
+local.db
+
 # System Files
 .DS_Store
 
