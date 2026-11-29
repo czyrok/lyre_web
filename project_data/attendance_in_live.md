@@ -1,6 +1,6 @@
 ---
 next:
-  slug: unified_sso_login
+  slug: synchro_system
 title: Présence en direct
 image_url: attendance_in_live.webp
 start_date: 2025-03-05
@@ -23,9 +23,7 @@ links:
     icon: EXTERNAL
 ---
 
-Je travaille depuis plusieurs années pour une LegalTech, [Ubikap](https://ubikap.com). Si tu n'es pas familier avec ce logiciel **SaaS**, il permet de gérer des Assemblées Générales (AG) en ligne et de dématérialiser les registres de mouvements de titres.
-
-Le sujet sur lequel je me suis penché concernait la **feuille de présence** lors d'une AG. Celle-ci devait être **réactive** aux événements de connexion et de déconnexion des utilisateurs pendant la session.
+Toujours chez [Ubikap](https://ubikap.com), le sujet sur lequel je me suis penché concernait la **feuille de présence** lors d'une Assemblée Générale (AG). Celle-ci devait être **réactive** aux événements de connexion et de déconnexion des utilisateurs pendant la session.
 
 Les principales contraintes étaient les suivantes :
 - Une gestion **stateless** du processus (notre load balancer répartit la charge sur une ferme de serveurs).

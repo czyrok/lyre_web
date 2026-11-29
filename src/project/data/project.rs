@@ -1,3 +1,4 @@
+use std::collections::HashSet;
 #[cfg(feature = "ssr")]
 use std::{
     error::Error,
@@ -24,6 +25,8 @@ pub struct Project {
 }
 
 impl Project {
+    pub const PINNED_PROJECT_COUNT: usize = 3;
+
     #[cfg(feature = "ssr")]
     fn split_markdown_document(
         document: &str,
@@ -101,6 +104,28 @@ impl Project {
         Ok(project)
     }
 
+    fn check_pinned_projects(projects: &[Project]) {
+        let pinned_positions: Vec<u32> = projects
+            .iter()
+            .filter_map(|project| project.context.pinned_position)
+            .collect();
+
+        assert!(
+            pinned_positions.len() == Self::PINNED_PROJECT_COUNT,
+            "Exactly {} projects should be pinned, found {}",
+            Self::PINNED_PROJECT_COUNT,
+            pinned_positions.len()
+        );
+
+        let unique_pinned_positions: HashSet<u32> =
+            pinned_positions.iter().copied().collect();
+
+        assert!(
+            unique_pinned_positions.len() == pinned_positions.len(),
+            "Two projects should not share the same `pinned_position`"
+        );
+    }
+
     fn get_first_project(projects: Vec<Project>) -> Project {
         projects
             .clone()
@@ -140,6 +165,8 @@ impl Project {
 
     // TODO: ajouter test sur l'ordre des projets
     pub fn sort_projects(projects: Vec<Project>) -> Vec<Project> {
+        Self::check_pinned_projects(&projects);
+
         let projects_count = projects.len();
         let mut sorted_projects = vec![];
 

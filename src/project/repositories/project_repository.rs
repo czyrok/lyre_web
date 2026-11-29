@@ -107,13 +107,14 @@ impl ProjectRepository {
             sqlx::query!(
                 "
                 INSERT INTO `projects` (`slug`, `next_slug`, `position`, \
-                 `title`, `image_url`, `start_date`, `end_date`, `content`, \
-                 `description`, `meta_keywords`) VALUES (?, ?, ?, ?, ?, ?, ?, \
-                 ?, ?, ?);
+                 `pinned_position`, `title`, `image_url`, `start_date`, \
+                 `end_date`, `content`, `description`, `meta_keywords`) \
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
                 ",
                 project.context.slug,
                 next_slug,
                 project.position,
+                project.context.pinned_position,
                 project.context.title,
                 project.context.image_url,
                 project.context.start_date,
@@ -128,13 +129,14 @@ impl ProjectRepository {
             sqlx::query!(
                 "
                 INSERT INTO `projects` (`slug`, `next_slug`, `position`, \
-                 `title`, `image_url`, `start_date`, `content`, \
-                 `description`, `meta_keywords`) VALUES (?, ?, ?, ?, ?, ?, ?, \
-                 ?, ?);
+                 `pinned_position`, `title`, `image_url`, `start_date`, \
+                 `content`, `description`, `meta_keywords`) VALUES (?, ?, ?, \
+                 ?, ?, ?, ?, ?, ?, ?);
                 ",
                 project.context.slug,
                 next_slug,
                 project.position,
+                project.context.pinned_position,
                 project.context.title,
                 project.context.image_url,
                 project.context.start_date,

@@ -2,7 +2,7 @@ use leptos::prelude::*;
 
 use crate::{
     core::data::icon_set::IconSet,
-    landing_page::resources::relevant_project_contexts_resource::RelevantProjectContextsResource,
+    landing_page::resources::pinned_project_contexts_resource::PinnedProjectContextsResource,
     project::components::{
         project_card::ProjectCard, project_card_skeleton::ProjectCardSkeleton,
     },
@@ -18,7 +18,7 @@ use crate::{
 
 #[component]
 pub fn ProjectSection() -> impl IntoView {
-    let resource = RelevantProjectContextsResource::default();
+    let resource = PinnedProjectContextsResource::default();
 
     view! {
         <div class="landing-page-section-container landing-page-project-section">

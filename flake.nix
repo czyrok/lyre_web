@@ -45,6 +45,7 @@
               pkgs.bun
               pkgs.binaryen
               pkgs.gcc
+              pkgs.sqlite
             ];
           };
         in

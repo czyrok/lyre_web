@@ -11,6 +11,8 @@ use super::{next_project::NextProject, project_tags::ProjectTags};
 pub struct ProjectContext {
     pub slug: Option<String>,
     pub next: Option<NextProject>,
+    #[serde(default)]
+    pub pinned_position: Option<u32>,
     pub title: String,
     pub image_url: String,
     pub start_date: NaiveDate,
@@ -93,6 +95,7 @@ impl<'row> FromRow<'row, SqliteRow> for ProjectContext {
         Ok(ProjectContext {
             slug: Some(row.try_get("slug")?),
             next: next_project,
+            pinned_position: row.try_get("pinned_position").unwrap_or_default(),
             title: row.try_get("title").expect("`row.title` should exist"),
             image_url: row
                 .try_get("image_url")
