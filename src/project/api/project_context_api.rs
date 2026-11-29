@@ -6,9 +6,9 @@ use crate::{
         error::server_function_error::ServerFunctionError,
     },
     project::dto::{
+        pinned_project_contexts_dto::PinnedProjectContextsDto,
         project_context_filter_dto::ProjectContextFilterDto,
         project_contexts_dto::ProjectContextsDto,
-        relevant_project_contexts_dto::RelevantProjectContextsDto,
     },
 };
 
@@ -42,11 +42,11 @@ pub async fn get_ordered_project_contexts(
     .await
 }
 
-#[server(prefix = "/api", endpoint = "project_contexts/relevants", input = GetUrl)]
-pub async fn get_relevant_project_contexts(
-) -> Result<RelevantProjectContextsDto, ServerFunctionError> {
+#[server(prefix = "/api", endpoint = "project_contexts/pinned", input = GetUrl)]
+pub async fn get_pinned_project_contexts(
+) -> Result<PinnedProjectContextsDto, ServerFunctionError> {
     use crate::{
-        project::use_cases::get_relevant_project_contexts_use_case::GetRelevantProjectContextsUseCase,
+        project::use_cases::get_pinned_project_contexts_use_case::GetPinnedProjectContextsUseCase,
         system::{
             runner::use_case_runner::run_use_case,
             state::backend_contexts::use_project_context_service,
@@ -56,7 +56,7 @@ pub async fn get_relevant_project_contexts(
     let project_context_service = use_project_context_service()?;
 
     let use_case =
-        GetRelevantProjectContextsUseCase::new(project_context_service);
+        GetPinnedProjectContextsUseCase::new(project_context_service);
 
     run_use_case(use_case, ()).await
 }

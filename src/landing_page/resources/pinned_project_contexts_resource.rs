@@ -6,18 +6,18 @@ use crate::{
         error::server_function_error::ServerFunctionError,
     },
     project::{
-        api::project_context_api::get_relevant_project_contexts,
+        api::project_context_api::get_pinned_project_contexts,
         data::project_context::ProjectContext,
-        dto::relevant_project_contexts_dto::RelevantProjectContextsDto,
+        dto::pinned_project_contexts_dto::PinnedProjectContextsDto,
     },
 };
 
 #[derive(Clone, Copy)]
-pub struct RelevantProjectContextsResource(
-    OnceResource<Result<RelevantProjectContextsDto, ServerFunctionError>>,
+pub struct PinnedProjectContextsResource(
+    OnceResource<Result<PinnedProjectContextsDto, ServerFunctionError>>,
 );
 
-impl RelevantProjectContextsResource {
+impl PinnedProjectContextsResource {
     pub async fn get_project_contexts(
         &self,
     ) -> Result<Vec<ProjectContext>, FetchState> {
@@ -28,9 +28,9 @@ impl RelevantProjectContextsResource {
     }
 }
 
-impl Default for RelevantProjectContextsResource {
+impl Default for PinnedProjectContextsResource {
     fn default() -> Self {
-        let resource = OnceResource::new(get_relevant_project_contexts());
+        let resource = OnceResource::new(get_pinned_project_contexts());
 
         Self(resource)
     }

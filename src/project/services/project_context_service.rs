@@ -39,10 +39,9 @@ impl ProjectContextService {
     }
 
     /**
-     * It returns the relevant projects' contexts
-     * The relevant projects are the pinned ones, ordered by pinned_position
+     * It returns the pinned projects' contexts, ordered by pinned_position
      */
-    pub async fn get_relevant_project_contexts(
+    pub async fn get_pinned_project_contexts(
         &self,
         limit: u32,
     ) -> Result<Vec<ProjectContext>, sqlx::Error> {
