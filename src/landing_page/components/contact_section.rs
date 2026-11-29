@@ -31,7 +31,7 @@ pub fn ContactSection() -> impl IntoView {
                 <div class="section-text">
                     <h1 class="title-size-xl">"Contact"</h1>
 
-                    <p>"Toujours dans l'attente de nouveaux challenges, ma porte est toujours ouverte pour discuter. Alors n'hésite pas !"</p>
+                    <p>"Toujours partant pour de nouveaux challenges, ma porte est ouverte pour discuter. Alors n'hésite pas !"</p>
                 </div>
 
                 <div class="section-actions">
