@@ -1,5 +1,9 @@
 use leptos::prelude::*;
 use leptos_meta::*;
+use leptos_router::{
+    hooks::{use_navigate, use_query_map},
+    NavigateOptions,
+};
 use leptos_use::signal_debounced;
 
 use crate::{
@@ -37,6 +41,14 @@ pub fn ProjectSearchPage() -> impl IntoView {
     let (project_context_filter, set_project_context_filter) =
         signal(ProjectContextFilterDto::default());
 
+    let initial_project_context_filter = ProjectContextFilterDto::from_query_map(
+        &use_query_map().get_untracked(),
+    );
+    let is_url_filter_applied = RwSignal::new(
+        initial_project_context_filter == ProjectContextFilterDto::default(),
+    );
+    let navigate = use_navigate();
+
     let (is_loading, set_is_loading) = signal(true);
     let delayed_is_loading: Signal<bool> = signal_debounced(is_loading, 500.0);
 
@@ -69,6 +81,14 @@ pub fn ProjectSearchPage() -> impl IntoView {
     );
 
     Effect::new(move || {
+        let is_current_filter_fetched =
+            resource.is_fetched_for(&project_context_filter.get_untracked());
+
+        if !is_url_filter_applied.get_untracked() || !is_current_filter_fetched
+        {
+            return;
+        }
+
         let displayed_project_contexts = project_contexts.get_untracked();
 
         let aggregated_project_contexts = resource
@@ -102,6 +122,17 @@ pub fn ProjectSearchPage() -> impl IntoView {
         set_project_contexts.set(vec![]);
         set_pagination.set(CursorPaginationDto::default());
     };
+
+    let url_project_context_filter = initial_project_context_filter.clone();
+    Effect::new(move || {
+        if is_url_filter_applied.get_untracked() {
+            return;
+        }
+
+        set_project_context_filter.set(url_project_context_filter.clone());
+        reset_view_when_filter_updated();
+        is_url_filter_applied.set(true);
+    });
 
     let displays_info = Signal::derive(move || {
         let delayed_is_loading = delayed_is_loading.get();
@@ -149,9 +180,17 @@ pub fn ProjectSearchPage() -> impl IntoView {
                 </div>
 
                 <div class="project-search-page-middle-part">
-                    <OrderedProjectContextFilter default_filter=project_context_filter.get_untracked() on_update=move |project_context_filter| {
-                        set_project_context_filter.set(project_context_filter);
-                        reset_view_when_filter_updated();
+                    <OrderedProjectContextFilter default_filter=initial_project_context_filter.clone() on_update={
+                        let navigate = navigate.clone();
+
+                        move |project_context_filter: ProjectContextFilterDto| {
+                            navigate(
+                                &format!("/projects{}", project_context_filter.to_query_string()),
+                                NavigateOptions { replace: true, scroll: false, ..Default::default() },
+                            );
+                            set_project_context_filter.set(project_context_filter);
+                            reset_view_when_filter_updated();
+                        }
                     } />
 
                     <Show when=move || { displays_info.get() }>

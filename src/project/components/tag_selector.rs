@@ -27,6 +27,7 @@ use crate::{
 pub fn TagSelector(
     set_selected_project_tags: WriteSignal<Vec<String>>,
     scroll_trigger: RwSignal<()>,
+    initial_tags: Vec<String>,
 ) -> impl IntoView {
     let project_tag_resource = AllProjectTagsResource::default();
 
@@ -65,36 +66,50 @@ pub fn TagSelector(
                     <SecondaryButton size=ComponentSize::LG text="Erreur" on_click=ButtonAction::None is_errored />
                 }
             }>
-                {move || Suspend::<Result<_, FetchState>>::new(async move {
-                    get_tag_select_choices().await.map(|select_choices| {
-                        let cloned_select_choices = select_choices.clone();
-                        let reset_callback: Box<dyn OnClickCallback> = Box::new(move |_| {
-                            cloned_select_choices.change_all_status(false, None);
-                        });
+                {move || {
+                    let initial_tags = initial_tags.clone();
 
-                        let on_click_callback: Box<dyn OnClickCallback> = Box::new(move |_| {
-                            scroll_trigger.set(())
-                        });
+                    Suspend::<Result<_, FetchState>>::new(async move {
+                        get_tag_select_choices().await.map(|select_choices| {
+                            let initial_tags = initial_tags.clone();
+                            let seeded_select_choices = select_choices.clone();
+                            Effect::new(move |_| {
+                                let initial_tags = initial_tags.clone();
+                                seeded_select_choices.change_all_status(
+                                    true,
+                                    Some(Box::new(move |choice| initial_tags.contains(&choice.key))),
+                                );
+                            });
 
-                        view! {
-                            <SecondarySelect
-                                size=ComponentSize::LG
-                                dropdown_menu_position=Position::Bottom
-                                icon=IconSet::Hashtag
-                                text="Tags"
-                                identifier="tag-selector"
-                                select_choices=select_choices
-                                shows_active_state_when_least_one_selected=true
-                                shows_selected_count=true
-                                shows_search_bar=true
-                                search_placeholder="Nom d'une techno."
-                                search_icon=IconSet::Search
-                                on_click_callback
-                                reset_callback
-                            />
-                        }
+                            let cloned_select_choices = select_choices.clone();
+                            let reset_callback: Box<dyn OnClickCallback> = Box::new(move |_| {
+                                cloned_select_choices.change_all_status(false, None);
+                            });
+
+                            let on_click_callback: Box<dyn OnClickCallback> = Box::new(move |_| {
+                                scroll_trigger.set(())
+                            });
+
+                            view! {
+                                <SecondarySelect
+                                    size=ComponentSize::LG
+                                    dropdown_menu_position=Position::Bottom
+                                    icon=IconSet::Hashtag
+                                    text="Tags"
+                                    identifier="tag-selector"
+                                    select_choices=select_choices
+                                    shows_active_state_when_least_one_selected=true
+                                    shows_selected_count=true
+                                    shows_search_bar=true
+                                    search_placeholder="Nom d'une techno."
+                                    search_icon=IconSet::Search
+                                    on_click_callback
+                                    reset_callback
+                                />
+                            }
+                        })
                     })
-                })}
+                }}
             </ErrorBoundary>
         </Suspense>
     }
