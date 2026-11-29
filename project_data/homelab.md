@@ -1,6 +1,7 @@
 ---
 next:
   slug: lrt_manager
+pinned_position: 2
 title: HomeLab
 image_url: homelab.webp
 start_date: 2025-01-24

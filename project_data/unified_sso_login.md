@@ -1,6 +1,7 @@
 ---
 next:
   slug: plantrakt
+pinned_position: 1
 title: Login Multi-SSO
 image_url: unified_sso_login.webp
 start_date: 2025-07-03

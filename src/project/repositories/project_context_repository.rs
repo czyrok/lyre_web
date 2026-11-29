@@ -182,21 +182,13 @@ OR (`projects`.`end_date` >= '{previous_year_2}-01-01' AND \
         query_builder.push_bind(pagination.limit);
     }
 
-    /**
-     * It uses a cursor-based pagination
-     */
-    pub async fn get_project_contexts(
-        &self,
-        pagination: &CursorPaginationDto,
-        filter: &ProjectContextFilterDto,
-    ) -> Result<Vec<ProjectContext>, sqlx::Error> {
-        let mut local_database =
-            LocalDatabase::new(&self.environment.local_database_uri).await?;
-
-        let mut query_builder: QueryBuilder<'_, Sqlite> = QueryBuilder::new(
+    fn new_project_contexts_query_builder<'query>(
+    ) -> QueryBuilder<'query, Sqlite> {
+        QueryBuilder::new(
             "
             SELECT    `projects`.`slug`,
                     `projects`.`next_slug`,
+                    `projects`.`pinned_position`,
                     (
                     SELECT    `projects_for_next`.`title`
                     FROM      `projects` AS `projects_for_next`
@@ -225,7 +217,22 @@ OR (`projects`.`end_date` >= '{previous_year_2}-01-01' AND \
             LEFT JOIN `project_tags` ON `project_tags`.`short_name` = \
              `project_tags_projects`.`tag_short_name`
              ",
-        );
+        )
+    }
+
+    /**
+     * It uses a cursor-based pagination
+     */
+    pub async fn get_project_contexts(
+        &self,
+        pagination: &CursorPaginationDto,
+        filter: &ProjectContextFilterDto,
+    ) -> Result<Vec<ProjectContext>, sqlx::Error> {
+        let mut local_database =
+            LocalDatabase::new(&self.environment.local_database_uri).await?;
+
+        let mut query_builder =
+            ProjectContextRepository::new_project_contexts_query_builder();
 
         query_builder.push(" WHERE true = true ");
         ProjectContextRepository::apply_filters_on_query(
@@ -247,6 +254,33 @@ OR (`projects`.`end_date` >= '{previous_year_2}-01-01' AND \
             &mut query_builder,
             pagination,
         );
+
+        let query = query_builder.build_query_as();
+
+        let project_contexts =
+            query.fetch_all(&mut local_database.connection).await?;
+
+        Ok(project_contexts)
+    }
+
+    pub async fn get_pinned_project_contexts(
+        &self,
+        limit: u32,
+    ) -> Result<Vec<ProjectContext>, sqlx::Error> {
+        let mut local_database =
+            LocalDatabase::new(&self.environment.local_database_uri).await?;
+
+        let mut query_builder =
+            ProjectContextRepository::new_project_contexts_query_builder();
+
+        query_builder.push(
+            "
+            WHERE     `projects`.`pinned_position` IS NOT NULL
+            GROUP BY  `projects`.`slug`
+            ORDER BY  `projects`.`pinned_position` ASC
+            LIMIT ",
+        );
+        query_builder.push_bind(limit);
 
         let query = query_builder.build_query_as();
 

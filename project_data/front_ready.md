@@ -1,6 +1,7 @@
 ---
 next:
   slug: zod_to_proto
+pinned_position: 3
 title: Front Ready
 image_url: front_ready.webp
 start_date: 2026-06-04

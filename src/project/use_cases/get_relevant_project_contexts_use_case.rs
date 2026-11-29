@@ -9,6 +9,7 @@ use crate::{
         },
     },
     project::{
+        data::project::Project,
         dto::relevant_project_contexts_dto::RelevantProjectContextsDto,
         services::project_context_service::ProjectContextService,
     },
@@ -46,7 +47,7 @@ impl UseCase<(), RelevantProjectContextsDto>
     ) -> Result<RelevantProjectContextsDto, ServerFunctionError> {
         let project_contexts = self
             .project_context_service
-            .get_relevant_project_contexts(3)
+            .get_relevant_project_contexts(Project::PINNED_PROJECT_COUNT as u32)
             .await
             .map_err(
                 GetRelevantProjectContextsUseCase::to_server_function_error,
