@@ -10,8 +10,6 @@ tags:
   - short_name: TS
     long_name: TypeScript
   - short_name: S3
-  - short_name: Angular
-  - short_name: Astro
 meta_keywords: |
   déploiement front, S3, bucket S3, CloudFront, OVH Object Storage, alternative à Vercel, site statique, SPA, rendu côté client, Cache-Control, versioning des assets, Angular, Astro, CLI, bibliothèque open source, open source, NPM, TypeScript, CI/CD
 description: |
