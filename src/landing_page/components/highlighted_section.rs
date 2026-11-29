@@ -57,7 +57,7 @@ pub fn HighlightedSection() -> impl IntoView {
                             "Chez Ubikap, je deviens "
                             <strong>"Lead Dev"</strong>
                             " (Angular, NodeJS, TypeScript, gRPC), en plus de l'administration de son infrastructure : une double casquette, puisque l'infra me passionne tout autant que le développement. En parallèle, j'approfondis ce domaine avec mon "
-                            <Link size=ComponentSize::MD text="homelab" href="/projects/homelab/" />
+                            <Link size=ComponentSize::MD text="HomeLab" href="/projects/homelab/" />
                             " (Kubernetes, Terraform, NixOS)."
                         </p>
                     </div>

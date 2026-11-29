@@ -49,8 +49,8 @@ pub fn LandingPage() -> impl IntoView {
                         <Brand size=ComponentSize::XL />
 
                         <div class="brand-wrapper-catchphrase">
-                            <span>"Pas qu'un simple développeur,"</span>
-                            <br/><span>"indépendant en informatique."</span>
+                            <span>"Un simple freelance,"</span>
+                            <br/><span>"passionné d'informatique."</span>
                         </div>
                     </div>
                 </div>
